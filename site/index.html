@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Brique Club — des modèles en briques à explorer en 3D, pièce par pièce." />
+    <title>Brique Club — Construis n'importe quoi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- PRELOADER -->
+    <div class="loader" id="loader">
+      <div class="loader__bricks">
+        <span style="--c: var(--red)"></span><span style="--c: var(--yellow)"></span><span style="--c: var(--blue)"></span><span style="--c: var(--green)"></span>
+      </div>
+      <div class="loader__count"><span id="loader-num">0</span>%</div>
+      <p class="loader__label mono">Assemblage des briques…</p>
+      <div class="loader__panel" style="--c: var(--red)"></div>
+      <div class="loader__panel" style="--c: var(--yellow)"></div>
+      <div class="loader__panel" style="--c: var(--blue)"></div>
+    </div>
+
+    <!-- CURSOR -->
+    <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#top" class="logo" data-magnetic>
+        <span class="logo__stud"></span><span class="logo__stud"></span>
+        <b>Brique<span>Club</span></b>
+      </a>
+      <nav class="nav">
+        <a href="#collection" class="nav__link" data-magnetic><span class="roll"><span data-text="Collection">Collection</span></span></a>
+        <a href="#index" class="nav__link" data-magnetic><span class="roll"><span data-text="Modèles">Modèles</span></span></a>
+        <a href="#process" class="nav__link" data-magnetic><span class="roll"><span data-text="Méthode">Méthode</span></span></a>
+      </nav>
+      <a href="#join" class="btn btn--sm" data-magnetic><span>Rejoindre</span></a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <h1 class="hero__title" aria-label="Construis n'importe quoi">
+          <span class="line"><span class="split">CONSTRUIS</span></span>
+          <span class="line line--outline"><span class="split">N'IMPORTE</span></span>
+          <span class="line"><span class="split">QUOI.</span></span>
+        </h1>
+        <canvas class="hero__canvas" id="hero-canvas"></canvas>
+        <div class="hero__bottom">
+          <p class="hero__lead reveal-lines">Six modèles en briques, à explorer sous tous les angles, à démonter d'un geste et à reconstruire étape par étape.</p>
+          <a href="#collection" class="scroll-hint" data-magnetic>
+            <svg viewBox="0 0 120 120" class="scroll-hint__ring"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs><text><textPath href="#circ">scroll • découvre • scroll • découvre • </textPath></text></svg>
+            <span class="scroll-hint__arrow">↓</span>
+          </a>
+        </div>
+        <div class="hero__tags mono"><span>Est. 2026</span><span>6 modèles</span><span>100% plastique imaginaire</span></div>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track" data-speed="1"></div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto">
+        <p class="mono manifesto__kicker">(01) — Le manifeste</p>
+        <p class="manifesto__text" id="manifesto-text">
+          On croit qu'un tas de briques est un monde en attente. Qu'un canard, une fusée ou une maison commencent toujours par un simple clic. Ici, chaque modèle se regarde, se démonte et se reconstruit — pour le plaisir des yeux et des mains.
+        </p>
+        <div class="sticker" data-speed="-0.2">
+          <svg viewBox="0 0 200 200"><defs><path id="circ2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs><text><textPath href="#circ2">clic • clac • construis • clic • clac • construis • </textPath></text></svg>
+          <div class="sticker__brick"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <!-- COLLECTION (pinned) -->
+      <section class="collection" id="collection">
+        <div class="collection__pin">
+          <div class="collection__bg"></div>
+          <div class="collection__head mono">
+            <span>(02) — La collection</span>
+            <span class="collection__counter"><b id="col-num">01</b> / 06</span>
+          </div>
+          <div class="collection__info">
+            <p class="mono collection__tagline" id="col-tagline"></p>
+            <h2 class="collection__name" id="col-name"></h2>
+            <p class="collection__desc" id="col-desc"></p>
+            <ul class="collection__meta mono">
+              <li><span>Pièces</span><b id="col-pieces"></b></li>
+              <li><span>Niveau</span><b id="col-level"></b></li>
+              <li><span>Temps</span><b id="col-time"></b></li>
+            </ul>
+            <button class="btn btn--big" id="col-open" data-magnetic data-cursor="Ouvrir"><span>Voir en 3D</span><i>↗</i></button>
+          </div>
+          <canvas class="collection__canvas" id="stage-canvas" data-cursor="Ouvrir"></canvas>
+          <div class="collection__progress"><div class="collection__dots" id="col-dots"></div></div>
+          <div class="collection__bignum" id="col-bignum">01</div>
+        </div>
+      </section>
+
+      <!-- INDEX LIST -->
+      <section class="index" id="index">
+        <div class="index__head">
+          <p class="mono">(03) — Tous les modèles</p>
+          <h2 class="title-xl split-words">L'index</h2>
+        </div>
+        <ul class="index__list" id="index-list"></ul>
+        <div class="index__preview" id="index-preview"><div class="index__preview-inner"></div></div>
+      </section>
+
+      <!-- PROCESS (stacking cards) -->
+      <section class="process" id="process">
+        <div class="process__intro">
+          <p class="mono">(04) — La méthode</p>
+          <h2 class="title-xl split-words">Clic, clac,<br />c'est construit.</h2>
+        </div>
+        <div class="process__cards">
+          <article class="card" style="--bg: var(--yellow); --ink: #161616">
+            <span class="card__num">01</span>
+            <div><h3>Choisis</h3><p>Parcours la collection, fais tourner chaque modèle, zoome sur les détails qui te font de l'œil.</p></div>
+            <div class="card__visual"><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="card" style="--bg: var(--blue); --ink: var(--cream)">
+            <span class="card__num">02</span>
+            <div><h3>Démonte</h3><p>Fais exploser le modèle d'un glissement de doigt pour comprendre comment chaque brique s'emboîte.</p></div>
+            <div class="card__visual card__visual--explode"><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="card" style="--bg: var(--red); --ink: var(--cream)">
+            <span class="card__num">03</span>
+            <div><h3>Reconstruis</h3><p>Le mode étapes te guide brique après brique, du socle jusqu'à la dernière pièce. Comme une notice, en mieux.</p></div>
+            <div class="card__visual card__visual--stack"><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- NUMBERS -->
+      <section class="numbers">
+        <div class="numbers__item"><b data-count="0" id="total-pieces">0</b><span class="mono">briques au total</span></div>
+        <div class="numbers__item"><b data-count="6">0</b><span class="mono">modèles uniques</span></div>
+        <div class="numbers__item"><b data-count="14">0</b><span class="mono">couleurs</span></div>
+        <div class="numbers__item"><b data-count="0" data-suffix="€">0</b><span class="mono">pour tout regarder</span></div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="join">
+      <div class="footer__top">
+        <h2 class="footer__title split-words">Rejoins la bande.</h2>
+        <form class="newsletter" id="newsletter">
+          <label class="mono" for="email">Un nouveau modèle chaque mois, dans ta boîte.</label>
+          <div class="newsletter__row">
+            <input id="email" type="email" placeholder="ton@email.fr" required />
+            <button class="btn" data-magnetic type="submit"><span>S'inscrire</span></button>
+          </div>
+          <p class="newsletter__msg mono" id="newsletter-msg"></p>
+        </form>
+      </div>
+      <div class="footer__giant" aria-hidden="true">
+        <span>B</span><span>R</span><span>I</span><span>Q</span><span>U</span><span>E</span>
+      </div>
+      <div class="footer__bottom mono">
+        <span>© 2026 Brique Club — projet fan non affilié</span>
+        <a href="#top" data-magnetic>Retour en haut ↑</a>
+      </div>
+    </footer>
+
+    <!-- VIEWER -->
+    <div class="viewer" id="viewer" aria-hidden="true">
+      <div class="viewer__wipe"></div>
+      <canvas class="viewer__canvas" id="viewer-canvas"></canvas>
+      <div class="viewer__ui">
+        <div class="viewer__top">
+          <div>
+            <p class="mono" id="v-num"></p>
+            <h3 class="viewer__name" id="v-name"></h3>
+          </div>
+          <button class="viewer__close" id="v-close" data-magnetic aria-label="Fermer">✕</button>
+        </div>
+        <p class="viewer__desc" id="v-desc"></p>
+        <div class="viewer__panel">
+          <label class="ctrl">
+            <span class="mono">Éclaté</span>
+            <input type="range" id="v-explode" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <label class="ctrl">
+            <span class="mono">Étapes <b id="v-step-label"></b></span>
+            <input type="range" id="v-step" min="1" max="100" step="1" value="100" />
+          </label>
+          <div class="ctrl ctrl--btns">
+            <button class="chip" id="v-rotate" data-magnetic>Rotation auto</button>
+            <button class="chip" id="v-rebuild" data-magnetic>Reconstruire</button>
+          </div>
+        </div>
+        <p class="viewer__hint mono">Glisse pour tourner · Molette pour zoomer</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
